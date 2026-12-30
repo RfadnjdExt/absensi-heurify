@@ -1,0 +1,53 @@
+name: absensi_heurify
+description: Aplikasi Absensi Heurify - Sistem kehadiran dan manajemen ritme kerja berbasis Flutter dan Kotlin dengan kolaborasi tim, fleksibilitas kerja, dan kesadaran konteks secara manusiawi.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_bloc: ^9.1.4
+  equatable: ^3.0.0
+
+  freezed: ^4.0.3
+  freezed_annotation: ^3.1.0
+  json_serializable: ^6.7.1
+  json_annotation: ^4.12.0
+
+  dio: ^5.4.0
+
+  flutter_secure_storage: ^11.2.0
+  shared_preferences: ^2.2.2
+
+  flutter_animate: ^4.5.0
+  lottie: ^3.8.2
+  fl_chart: ^1.3.2
+  google_fonts: ^9.0.0
+
+  local_auth: ^3.0.3
+
+  intl: ^0.20.3
+
+  internet_connection_checker_plus: ^3.1.3
+  image_picker: ^1.2.4
+  material_ui: ^1.14.0
+  geolocator: ^14.2.0
+  file_selector: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.7
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/illustrations/
+    - assets/animations/
+    - assets/icons/

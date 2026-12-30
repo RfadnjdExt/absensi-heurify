@@ -1,0 +1,109 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import '../../../core/theme/theme.dart';
+import '../../../providers/rhythm_bloc.dart';
+
+/// Off-Clock Boundary Guard & Unwind di luar jam kerja/libur/cuti.
+class OffDutyScreen extends StatelessWidget {
+  const OffDutyScreen({super.key});
+
+  @override
+  Widget build(final BuildContext context) {
+    return BlocListener<RhythmBloc, RhythmState>(
+      listener: (final context, final state) {
+        if (state is RhythmError) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.message),
+              backgroundColor: AppColors.error,
+              duration: const Duration(seconds: 4),
+            ),
+          );
+        }
+      },
+      child: BlocBuilder<RhythmBloc, RhythmState>(
+        builder: (final context, final state) {
+          final isLoading = state is RhythmLoading;
+
+          return Scaffold(
+            backgroundColor: AppColors.background,
+            appBar: AppBar(title: const Text('Off-Duty / Boundary Guard')),
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: AppColors.heurifyGreySoft,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Column(
+                      children: [
+                        const Icon(
+                          Icons.pause_circle,
+                          size: 48,
+                          color: AppColors.heurifyGreyDark,
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          'Off-Clock Boundary Guard',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          'Melindungi waktu luar jam kerja, libur, dan cuti',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: AppColors.onSurfaceVariant,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 24),
+                        if (state is OffDutyBoundaryLoaded) ...[
+                          Text(
+                            'Boundary: ${state.boundary.boundaryType}',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                          Text(
+                            'Durasi terlindungi: ${state.boundary.protectedMinutes} menit',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: AppColors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 16),
+                        ElevatedButton.icon(
+                          onPressed: isLoading
+                              ? null
+                              : () => context.read<RhythmBloc>().add(
+                                  const LoadOffDutyBoundaryRequested(
+                                    employeeId: '',
+                                  ),
+                                ),
+                          icon: const Icon(Icons.pause_circle),
+                          label: const Text('Lihat Status Boundary'),
+                        ),
+                      ],
+                    ),
+                  ).animate().fadeIn(duration: 600.ms),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

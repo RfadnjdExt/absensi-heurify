@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+  <title>Absensi Heurify</title>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <script src="https://cdn.flutter.io/flutter-web-sdk/3.19.0/flutter.js"></script>
+</head>
+<body>
+  <div id="flutter-target"></div>
+  <script>
+    window.addEventListener('load', function(ev) {
+      const runner = flutter_runner();
+      runner.initialize().then(() => {
+        runner.run();
+      });
+    });
+  </script>
+</body>
+</html>

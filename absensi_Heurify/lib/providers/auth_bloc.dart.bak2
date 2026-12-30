@@ -1,0 +1,166 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:equatable/equatable.dart';
+import '../models/auth_model.dart';
+import '../core/network/dio_client.dart';
+
+/// Event untuk Autentikasi
+abstract class AuthEvent extends Equatable {
+  const AuthEvent();
+
+  @override
+  List<Object?> get props => [];
+}
+
+/// Mulai proses login dengan employee_id dan password
+class LoginRequested extends AuthEvent {
+  final String employeeId;
+  final String password;
+
+  const LoginRequested({required this.employeeId, required this.password});
+
+  @override
+  List<Object?> get props => [employeeId, password];
+}
+
+/// Login menggunakan biometrik
+class BiometricLoginRequested extends AuthEvent {
+  final String employeeId;
+  final String biometricTemplateId;
+
+  const BiometricLoginRequested({
+    required this.employeeId,
+    required this.biometricTemplateId,
+  });
+
+  @override
+  List<Object?> get props => [employeeId, biometricTemplateId];
+}
+
+/// Logout pengguna
+class AuthLoggedOut extends AuthEvent {
+  const AuthLoggedOut();
+}
+
+/// Periksa apakah ada token tersimpan (auto login)
+class AuthCheckRequested extends AuthEvent {
+  const AuthCheckRequested();
+}
+
+/// State untuk Autentikasi
+abstract class AuthState extends Equatable {
+  const AuthState();
+
+  @override
+  List<Object?> get props => [];
+}
+
+/// Awal, belum ada aksi
+class AuthInitial extends AuthState {
+  const AuthInitial();
+}
+
+/// Sedang memproses login
+class AuthLoading extends AuthState {
+  const AuthLoading();
+}
+
+/// Login berhasil, menyimpan token dan data user
+class AuthAuthenticated extends AuthState {
+  final LoginResponse response;
+
+  const AuthAuthenticated(this.response);
+
+  @override
+  List<Object?> get props => [response];
+}
+
+/// Login gagal dengan pesan error
+class AuthUnauthenticated extends AuthState {
+  final String error;
+
+  const AuthUnauthenticated(this.error);
+
+  @override
+  List<Object?> get props => [error];
+}
+
+/// Bloc untuk manajemen state autentikasi
+class AuthBloc extends Bloc<AuthEvent, AuthState> {
+  /// Getter untuk akses cepat ke employeeId dari state auth yang sedang aktif
+  String? get currentEmployeeId {
+    final s = state;
+    if (s is AuthAuthenticated) {
+      return s.response.user.employeeId;
+    }
+    return null;
+  }
+
+  /// Getter untuk akses cepat ke data user lengkap
+  User? get currentUser {
+    final s = state;
+    if (s is AuthAuthenticated) {
+      return s.response.user;
+    }
+    return null;
+  }
+
+  AuthBloc() : super(const AuthInitial()) {
+    on<LoginRequested>((final event, final emit) async {
+      emit(const AuthLoading());
+      try {
+        final response = await DioClient.instance.post(
+          '/auth/login',
+          data: {
+            'employee_id': event.employeeId,
+            'password': event.password,
+          },
+        );
+        if (response.statusCode == 200) {
+          final loginResponse = LoginResponse.fromJson(response.data);
+          await DioClient.setAuthToken(loginResponse.token);
+          emit(AuthAuthenticated(loginResponse));
+        } else {
+          emit(const AuthUnauthenticated('Login gagal. Silakan coba lagi.'));
+        }
+      } catch (e) {
+        emit(AuthUnauthenticated('Terjadi kesalahan: $e'));
+      }
+    });
+
+    on<BiometricLoginRequested>((final event, final emit) async {
+      emit(const AuthLoading());
+      try {
+        // Placeholder: integrasi biometrik akan dihubungkan ke native layer
+        emit(const AuthUnauthenticated('Biometrik belum diimplementasi di backend.'));
+      } catch (e) {
+        emit(AuthUnauthenticated('Terjadi kesalahan: $e'));
+      }
+    });
+
+    on<AuthLoggedOut>((final event, final emit) async {
+      await DioClient.clearAuthToken();
+      emit(const AuthInitial());
+    });
+
+    on<AuthCheckRequested>((final event, final emit) async {
+      final token = await DioClient.getAuthToken();
+      if (token != null && token.isNotEmpty) {
+        try {
+          final response = await DioClient.instance.get('/auth/me');
+          if (response.statusCode == 200) {
+            final loginResponse = LoginResponse.fromJson(response.data);
+            emit(AuthAuthenticated(loginResponse));
+          } else {
+            await DioClient.clearAuthToken();
+            emit(const AuthInitial());
+          }
+        } catch (e) {
+          await DioClient.clearAuthToken();
+          emit(const AuthUnauthenticated('Sesi kadaluarsa, silakan login kembali.'));
+        }
+      } else {
+        emit(const AuthInitial());
+      }
+    });
+  }
+}

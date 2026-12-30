@@ -1,0 +1,209 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import '../../../core/theme/theme.dart';
+import '../../../providers/scheduling_bloc.dart';
+import '../../../providers/auth_bloc.dart';
+
+/// Penjadwalan: Smart Shift Swap Marketplace, Overtime & Time-Off Balance Simulator,
+/// Cognitive Load & Meeting-Density Warning.
+class SchedulingScreen extends StatelessWidget {
+  const SchedulingScreen({super.key});
+
+  @override
+  Widget build(final BuildContext context) {
+    return BlocListener<SchedulingBloc, SchedulingState>(
+      listener: (final context, final state) {
+        if (state is SchedulingError) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.message),
+              backgroundColor: AppColors.error,
+              duration: const Duration(seconds: 4),
+            ),
+          );
+        } else if (state is ShiftSwapCreated) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Permintaan shift swap telah dibuat'),
+              backgroundColor: AppColors.primary,
+              duration: Duration(seconds: 4),
+            ),
+          );
+        }
+      },
+      child: BlocBuilder<SchedulingBloc, SchedulingState>(
+        builder: (final context, final state) {
+          final isLoading = state is SchedulingLoading;
+          final authState = context.read<AuthBloc>().state;
+          // ignore: unused_local_variable
+          final employeeId = (authState is AuthAuthenticated)
+              ? authState.response.user.employeeId
+              : '';
+
+          return Scaffold(
+            backgroundColor: AppColors.background,
+            appBar: AppBar(title: const Text('Jadwal & Beban Kerja')),
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceSoft,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.heurifySilver.withOpacity(0.2),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Row(
+                          children: [
+                            Icon(Icons.swap_horiz, color: AppColors.primary),
+                            SizedBox(width: 8),
+                            Expanded(child: Text(
+                              'Smart Shift Swap Marketplace',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.onSurface,
+                              ),
+                            )),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          'Tukar shift dengan pertimbangan kualifikasi & stabilitas ritme rekan',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        ElevatedButton.icon(
+                          onPressed: isLoading
+                              ? null
+                              : () => context.read<SchedulingBloc>().add(
+                                  const CreateShiftSwapRequested(employeeId: '',
+                                      toEmployeeId: '',
+                                      shiftDate: '',
+                                      fromShift: '',
+                                      toShift: '',
+                                      reason: '',
+                                    ),
+                                ),
+                          icon: const Icon(Icons.swap_horiz),
+                          label: const Text('Ajukan Pertukaran Shift'),
+                        ),
+                      ],
+                    ),
+                  ).animate().fadeIn(duration: 600.ms),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.heurifyBlueSoft,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Row(
+                          children: [
+                            Icon(Icons.balance, color: AppColors.primaryDark),
+                            SizedBox(width: 8),
+                            Expanded(child: Text(
+                              'Overtime & Time-Off Balance Simulator',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.onSurface,
+                              ),
+                            )),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          'Simulasi saldo lembur dan cuti sebelum mengunci shift tambahan',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        ElevatedButton.icon(
+                          onPressed: isLoading
+                              ? null
+                              : () => context.read<SchedulingBloc>().add(
+                                  const LoadBalanceSimulationRequested(
+                                    employeeId: '',
+                                  ),
+                                ),
+                          icon: const Icon(Icons.balance),
+                          label: const Text('Simulasi Saldo Lembur & Cuti'),
+                        ),
+                      ],
+                    ),
+                  ).animate().fadeIn(duration: 600.ms, delay: 200.ms),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.heurifyGoldSoft,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Row(
+                          children: [
+                            Icon(Icons.warning, color: AppColors.heurifyGold),
+                            SizedBox(width: 8),
+                            Expanded(child: Text(
+                              'Cognitive Load & Meeting-Density Warning',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.onSurface,
+                              ),
+                            )),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          'Peringatan beban kognitif dan kepadatan rapat',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        ElevatedButton.icon(
+                          onPressed: isLoading
+                              ? null
+                              : () => context.read<SchedulingBloc>().add(
+                                  const LoadCognitiveLoadWarningsRequested(),
+                                ),
+                          icon: const Icon(Icons.warning),
+                          label: const Text('Lihat Peringatan Beban Kognitif'),
+                        ),
+                      ],
+                    ),
+                  ).animate().fadeIn(duration: 600.ms, delay: 400.ms),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

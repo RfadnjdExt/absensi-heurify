@@ -1,0 +1,34 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:material_ui/material_ui.dart';
+import 'core/theme/theme.dart';
+import 'app_router.dart';
+import 'providers/app_providers.dart';
+
+void main() {
+  // Inisialisasi secure storage untuk web (flutter_secure_storage mendukung web)
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const AbsensiHeurifyApp());
+}
+
+class AbsensiHeurifyApp extends StatelessWidget {
+  const AbsensiHeurifyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppProviders(
+      child: MaterialApp(
+        title: 'Absensi Heurify',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        onGenerateRoute: AppRouter.generateRoute,
+        initialRoute: '/',
+        // Di web, platform channels (MethodChannel/EventChannel) tidak didukung natively.
+        // Semua fitur native Kotlin akan graceful-degrade pada web.
+      ),
+    );
+  }
+}
+
+/// Helper untuk memeriksa apakah platform saat ini mendukung native channels (Android/iOS).
+/// Di web (Chrome), selalu false karena dart:io tidak tersedia.
+bool get isNativePlatform => !kIsWeb;

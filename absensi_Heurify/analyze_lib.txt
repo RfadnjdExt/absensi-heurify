@@ -1,0 +1,33 @@
+Analyzing lib...                                                
+
+warning - The declaration '_isNativePlatform' isn't referenced. Try removing the declaration of '_isNativePlatform' - lib\features\attendance\attendance_screen.dart:10:10 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\attendance\attendance_screen.dart:75:58 - deprecated_member_use
+warning - Unused import: '../../../core/network/dio_client.dart'. Try removing the import directive - lib\features\authentication\pre_login_screen.dart:10:8 - unused_import
+warning - The value of the field '_storage' isn't used. Try removing the field, or using it - lib\features\authentication\pre_login_screen.dart:24:9 - unused_field
+warning - The value of the field '_isLoading' isn't used. Try removing the field, or using it - lib\features\authentication\pre_login_screen.dart:25:8 - unused_field
+warning - The value of the local variable 'greeting' isn't used. Try removing the variable or using it - lib\features\authentication\pre_login_screen.dart:122:11 - unused_local_variable
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\authentication\pre_login_screen.dart:305:59 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\authentication\pre_login_screen.dart:306:57 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\battery_thermal\battery_thermal_screen.dart:82:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\battery_thermal\battery_thermal_screen.dart:256:68 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\break_timer\break_timer_screen.dart:71:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\dead_zone\dead_zone_screen.dart:71:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\dead_zone\dead_zone_screen.dart:194:62 - deprecated_member_use
+warning - Unused import: 'package:intl/intl.dart'. Try removing the import directive - lib\features\delay_signal\delay_signal_screen.dart:4:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\live_team_hub\live_team_hub_screen.dart:75:58 - deprecated_member_use
+warning - Unused import: 'package:intl/intl.dart'. Try removing the import directive - lib\features\micro_win\micro_win_screen.dart:4:8 - unused_import
+warning - Unused import: 'package:intl/intl.dart'. Try removing the import directive - lib\features\progressive_trust\progressive_trust_screen.dart:4:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\progressive_trust\progressive_trust_screen.dart:81:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\progressive_trust\progressive_trust_screen.dart:152:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\progressive_trust\progressive_trust_screen.dart:155:62 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\progressive_trust\progressive_trust_screen.dart:192:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\progressive_trust\progressive_trust_screen.dart:195:62 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\progressive_trust\progressive_trust_screen.dart:232:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\progressive_trust\progressive_trust_screen.dart:235:62 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\reconcile_timeline\reconcile_timeline_screen.dart:45:58 - deprecated_member_use
+warning - Unused import: 'package:intl/intl.dart'. Try removing the import directive - lib\features\rhythm_story\rhythm_story_screen.dart:4:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\rhythm_story\rhythm_story_screen.dart:53:58 - deprecated_member_use
+warning - The value of the local variable 'employeeId' isn't used. Try removing the variable or using it - lib\features\scheduling\scheduling_screen.dart:39:17 - unused_local_variable
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\features\scheduling\scheduling_screen.dart:58:58 - deprecated_member_use
+
+29 issues found. (ran in 4.6s)
