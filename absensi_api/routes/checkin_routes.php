@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\CheckInController;
+use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\RequestController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +17,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
         return response()->json(['message' => 'Berhasil keluar.']);
     });
+    Route::get('/profile', [ProfileController::class, 'show']);
+    Route::post('/profile', [ProfileController::class, 'update'])->middleware('throttle:10,1');
     Route::get('/employees', [RequestController::class, 'employees']);
     Route::get('/time-off', [RequestController::class, 'timeOffIndex']);
     Route::post('/time-off', [RequestController::class, 'timeOffStore'])->middleware('throttle:10,1');

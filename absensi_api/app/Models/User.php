@@ -19,6 +19,9 @@ class User extends Authenticatable
         'role',
         'is_biometric_enabled',
         'password',
+        'phone',
+        'address',
+        'photo_path',
     ];
 
     protected $hidden = [

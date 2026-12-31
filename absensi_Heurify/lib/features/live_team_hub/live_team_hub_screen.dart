@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/theme/theme.dart';
 import '../../../providers/team_hub_bloc.dart';
+import '../profile/profile_card.dart';
 import '../quiet_check_in/quiet_check_in_panel.dart';
 
 class LiveTeamHubScreen extends StatelessWidget {
@@ -52,6 +53,8 @@ class LiveTeamHubScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  ProfileCard(),
+                  SizedBox(height: 16),
                   WibClock(),
                   SizedBox(height: 16),
                   QuietCheckInPanel(),

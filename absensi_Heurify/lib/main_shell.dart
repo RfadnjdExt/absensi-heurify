@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'features/admin/admin_screen.dart';
 import 'providers/auth_bloc.dart';
-import 'profile_header.dart';
 import 'package:material_ui/material_ui.dart';
 import 'features/live_team_hub/live_team_hub_screen.dart';
 import 'features/attendance/attendance_screen.dart';
@@ -66,8 +65,6 @@ class _MoreScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Lainnya')),
       body: ListView(
         children: [
-          const ProfileHeader(),
-          const Divider(),
           if (const ['admin', 'atasan'].contains(context.watch<AuthBloc>().currentUser?.role))
             ListTile(
               title: Text(context.watch<AuthBloc>().currentUser?.role == 'atasan' ? 'Panel Atasan' : 'Panel Admin'),
